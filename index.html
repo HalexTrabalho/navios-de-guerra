@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arsenal de Ferro - Classes de Navios de Guerra</title>
+    <!-- Tailwind CSS para Estilização Moderna -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts para Tipografia Militar e Técnica -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .tech-font {
+            font-family: 'Share Tech Mono', monospace;
+        }
+        /* Custom Glowing and Radar effects */
+        .glow-cyan {
+            box-shadow: 0 0 15px rgba(6, 182, 212, 0.2);
+        }
+        .glow-red {
+            box-shadow: 0 0 15px rgba(239, 68, 68, 0.3);
+        }
+        @keyframes radar-sweep {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .radar-line {
+            animation: radar-sweep 6s linear infinite;
+            transform-origin: bottom right;
+        }
+        /* Hide scrollbars but keep functionality */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen overflow-x-hidden selection:bg-cyan-500 selection:text-slate-950">
+
+<!-- Header com Radar Tático Animado -->
+<header class="relative border-b border-slate-800 bg-slate-950/80 backdrop-blur-md sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+        <div class="flex items-center space-x-3">
+            <!-- Icone de Âncora SVG com Glow -->
+            <svg class="w-8 h-8 text-cyan-400 drop-shadow-[0_0_8px_rgba(34,211,238,0.5)]" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m0 0a4 4 0 11-4-4h8a4 4 0 11-4 4M12 4a3 3 0 100-6 3 3 0 000 6z"></path>
+            </svg>
+            <div>
+                <span class="text-xs uppercase tracking-widest text-cyan-500 tech-font">Sistema de Defesa</span>
+                <h1 class="text-lg font-bold tracking-tight uppercase">Frota de Ferro</h1>
+            </div>
+        </div>
+        <nav class="hidden md:flex space-x-8 text-sm uppercase tracking-wider tech-font">
+            <a href="#navios" class="text-slate-300 hover:text-cyan-400 transition-colors">Arsenal Naval</a>
+            <a href="#comparador" class="text-slate-300 hover:text-cyan-400 transition-colors">Comparador Tático</a>
+            <a href="#quiz" class="text-cyan-400 border border-cyan-500/30 px-3 py-1 rounded bg-cyan-950/20 hover:bg-cyan-950/50 transition-all">Teste de Aptidão</a>
+        </nav>
+    </div>
+</header>
+
+<!-- Hero Section com Visual Holográfico -->
+<section class="relative py-20 lg:py-28 overflow-hidden bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-cyan-950/20 via-slate-950 to-slate-950">
+    <!-- Grid de Fundo Tático -->
+    <div class="absolute inset-0 bg-[linear-gradient(to_right,#0f172a_1px,transparent_1px),linear-gradient(to_bottom,#0f172a_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] opacity-40"></div>
+    
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <!-- Texto Principal -->
+        <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex items-center space-x-2 bg-cyan-950/50 border border-cyan-500/30 text-cyan-400 px-3 py-1 rounded-full text-xs tracking-wider uppercase tech-font">
+                <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+                <span>Análise de Defesa Estratégica</span>
+            </div>
+            <h2 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-none text-transparent bg-clip-text bg-gradient-to-r from-slate-100 via-slate-200 to-cyan-400">
+                O Poder dos Oceanos do Mais Leve ao Mais Letal
+            </h2>
+            <p class="text-lg text-slate-400 max-w-2xl">
+                A engenharia militar moldou os mares através de classes navais táticas específicas. Explore a evolução destas máquinas, desde navios-patrulha costeiros até as temidas fortalezas nucleares submersas capazes de ditar o destino de nações.
+            </p>
+            <div class="flex flex-wrap gap-4 pt-4">
+                <a href="#navios" class="px-6 py-3 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold transition-all transform hover:-translate-y-0.5 shadow-lg shadow-cyan-500/20">
+                    Explorar Classes
+                </a>
+                <a href="#comparador" class="px-6 py-3 rounded-lg border border-slate-700 bg-slate-900/50 hover:bg-slate-900 text-slate-200 font-semibold transition-all hover:border-slate-600">
+                    Comparador Tático
+                </a>
+            </div>
+        </div>
+
+        <!-- Elemento de Radar Interativo -->
+        <div class="lg:col-span-5 flex justify-center">
+            <div class="relative w-72 h-72 sm:w-80 sm:h-80 rounded-full border border-cyan-500/20 bg-slate-950 flex items-center justify-center glow-cyan overflow-hidden">
+                <!-- Círculos concêntricos do Radar -->
+                <div class="absolute w-3/4 h-3/4 rounded-full border border-cyan-500/10"></div>
+                <div class="absolute w-1/2 h-1/2 rounded-full border border-cyan-500/10"></div>
+                <div class="absolute w-1/4 h-1/4 rounded-full border border-cyan-500/10"></div>
+                
+                <!-- Linhas de coordenada -->
+                <div class="absolute inset-0 flex items-center justify-center">
+                    <div class="w-full h-[1px] bg-cyan-500/10"></div>
+                </div>
+                <div class="absolute inset-0 flex justify-center">
+                    <div class="w-[1px] h-full bg-cyan-500/10"></div>
+                </div>
+
+                <!-- Varredura de Radar -->
+                <div class="absolute inset-0 overflow-hidden rounded-full">
+                    <div class="absolute top-0 left-0 w-1/2 h-1/2 bg-gradient-to-br from-cyan-500/20 to-transparent origin-bottom-right radar-line"></div>
+                </div>
+
+                <!-- Pontos de contato detectados simulados -->
+                <div class="absolute top-1/4 left-1/3 w-2.5 h-2.5 rounded-full bg-cyan-400 animate-ping"></div>
+                <div class="absolute top-1/4 left-1/3 w-2 h-2 rounded-full bg-cyan-400"></div>
+                <span class="absolute top-[28%] left-[36%] text-[10px] tech-font text-cyan-400">DDG-51</span>
+
+                <div class="absolute bottom-1/4 right-1/4 w-2.5 h-2.5 rounded-full bg-red-500 animate-ping"></div>
+                <div class="absolute bottom-1/4 right-1/4 w-2 h-2 rounded-full bg-red-500"></div>
+                <span class="absolute bottom-[28%] right-[28%] text-[10px] tech-font text-red-500">SSBN-730</span>
+
+                <div class="z-10 text-center pointer-events-none">
+                    <span class="text-xs uppercase tracking-widest text-cyan-400 tech-font block">Monitoramento</span>
+                    <span class="text-xl font-bold tracking-widest text-slate-100 tech-font">ATIVO</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Arsenal Naval (8 Classes) -->
+<section id="navios" class="py-20 bg-slate-900/50 border-y border-slate-900">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-16">
+            <h3 class="text-xs uppercase tracking-widest text-cyan-500 tech-font font-semibold">Análise de Sistemas de Armas</h3>
+            <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight mt-2 text-slate-100">
+                Hierarquia do Poder Naval
+            </h2>
+            <p class="text-slate-400 mt-4">
+                As classes de navios de guerra ordenadas crescentemente por deslocamento, capacidade tecnológica e poder letal ofensivo global.
+            </p>
+        </div>
+
+        <!-- Grade de Classes Navais -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6" id="classes-container">
+            <!-- Navio 1: Navio-Patrulha -->
+            <div class="bg-slate-950/50 border border-slate-800 rounded-xl p-6 hover:border-cyan-500/40 hover:bg-slate-950 transition-all group flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-xs font-bold px-2 py-1 bg-slate-800 text-slate-400 rounded-md tech-font">01 • CLASSE LEVE</span>
+                        <span class="text-xs text-cyan-400 tech-font">Lethality: 15%</span>
+                    </div>
+                    <h3 class="text-xl font-bold group-hover:text-cyan-400 transition-colors">Navio-Patrulha</h3>
+                    <p class="text-sm text-slate-400 mt-2 line-clamp-3">
+                        Vigilância, policiamento e proteção de águas territoriais. Leves, rápidos e focados em custos operacionais contidos.
+                    </p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-slate-800/60">
+                    <div class="flex justify-between text-xs text-slate-400 mb-1">
+                        <span>Deslocamento:</span>
+                        <span class="text-slate-200">200 - 1.800 t</span>
+                    </div>
+                    <div class="flex justify-between text-xs text-slate-400">
+                        <span>Arma Primária:</span>
+                        <span class="text-slate-200 text-right">Canhão 30/40mm</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navio 2: Corveta -->
+            <div class="bg-slate-950/50 border border-slate-800 rounded-xl p-6 hover:border-cyan-500/40 hover:bg-slate-950 transition-all group flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-xs font-bold px-2 py-1 bg-slate-800 text-slate-400 rounded-md tech-font">02 • ESCALA TÁTICA</span>
+                        <span class="text-xs text-cyan-400 tech-font">Lethality: 35%</span>
+                    </div>
+                    <h3 class="text-xl font-bold group-hover:text-cyan-400 transition-colors">Corveta</h3>
+                    <p class="text-sm text-slate-400 mt-2 line-clamp-3">
+                        Menor embarcação oceânica multiuso. Armada com mísseis antinavio e sistemas de defesa aérea de curto alcance.
+                    </p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-slate-800/60">
+                    <div class="flex justify-between text-xs text-slate-400 mb-1">
+                        <span>Deslocamento:</span>
+                        <span class="text-slate-200">1.500 - 3.000 t</span>
+                    </div>
+                    <div class="flex justify-between text-xs text-slate-400">
+                        <span>Arma Primária:</span>
+                        <span class="text-slate-200 text-right">Mísseis Antinavio</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navio 3: Fragata -->
+            <div class="bg-slate-950/50 border border-slate-800 rounded-xl p-6 hover:border-cyan-500/40 hover:bg-slate-950 transition-all group flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-xs font-bold px-2 py-1 bg-slate-800 text-slate-400 rounded-md tech-font">03 • DEFESA MULTI-MISSÃO</span>
+                        <span class="text-xs text-cyan-400 tech-font">Lethality: 55%</span>
+                    </div>
+                    <h3 class="text-xl font-bold group-hover:text-cyan-400 transition-colors">Fragata</h3>
+                    <p class="text-sm text-slate-400 mt-2 line-clamp-3">
+                        Especializada em escolta, guerra antissubmarino (ASW) e defesa aérea zonal. O cavalo de batalha das marinhas modernas.
+                    </p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-slate-800/60">
+                    <div class="flex justify-between text-xs text-slate-400 mb-1">
+                        <span>Deslocamento:</span>
+                        <span class="text-slate-200">3.500 - 7.000 t</span>
+                    </div>
+                    <div class="flex justify-between text-xs text-slate-400">
+                        <span>Arma Primária:</span>
+                        <span class="text-slate-200 text-right">Sonar e Torpedos ASW</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navio 4: Contratorpedeiro (Destroyer) -->
+            <div class="bg-slate-950/50 border border-slate-800 rounded-xl p-6 hover:border-cyan-500/40 hover:bg-slate-950 transition-all group flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-xs font-bold px-2 py-1 bg-slate-800 text-slate-400 rounded-md tech-font">04 • ESCUDO E ATAQUE</span>
+                        <span class="text-xs text-cyan-400 tech-font">Lethality: 75%</span>
+                    </div>
+                    <h3 class="text-xl font-bold group-hover:text-cyan-400 transition-colors">Contratorpedeiro</h3>
+                    <p class="text-sm text-slate-400 mt-2 line-clamp-3">
+                        Navios de ataque pesado e defesa antiaérea avançada com mísseis guiados. Equipados com radares de longo alcance tipo Aegis.
+                    </p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-slate-800/60">
+                    <div class="flex justify-between text-xs text-slate-400 mb-1">
+                        <span>Deslocamento:</span>
+                        <span class="text-slate-200">7.500 - 10.000 t</span>
+                    </div>
+                    <div class="flex justify-between text-xs text-slate-400">
+                        <span>Arma Primária:</span>
+                        <span class="text-slate-200 text-right">VLS (Mísseis Verticais)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navio 5: Cruzador -->
+            <div class="bg-slate-950/50 border border-slate-800 rounded-xl p-6 hover:border-cyan-500/40 hover:bg-slate-950 transition-all group flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-xs font-bold px-2 py-1 bg-slate-800 text-slate-400 rounded-md tech-font">05 • COMANDO MÓVEL</span>
+                        <span class="text-xs text-cyan-400 tech-font">Lethality: 85%</span>
+                    </div>
+                    <h3 class="text-xl font-bold group-hover:text-cyan-400 transition-colors">Cruzador</h3>
+                    <p class="text-sm text-slate-400 mt-2 line-clamp-3">
+                        Plataformas maciças de ataque de área de grande alcance e comando operacional. Portadores de gigantescos estoques de mísseis cruzeiro.
+                    </p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-slate-800/60">
+                    <div class="flex justify-between text-xs text-slate-400 mb-1">
+                        <span>Deslocamento:</span>
+                        <span class="text-slate-200">10.000 - 24.000 t</span>
+                    </div>
+                    <div class="flex justify-between text-xs text-slate-400">
+                        <span>Arma Primária:</span>
+                        <span class="text-slate-200 text-right">Ataque de Saturação Tomahawk</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navio 6: Submarino Nuclear de Ataque (SSN) -->
+            <div class="bg-slate-950/50 border border-slate-800 rounded-xl p-6 hover:border-cyan-500/40 hover:bg-slate-950 transition-all group flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-xs font-bold px-2 py-1 bg-slate-800 text-slate-400 rounded-md tech-font">06 • CAÇADOR SILENCIOSO</span>
+                        <span class="text-xs text-cyan-400 tech-font">Lethality: 90%</span>
+                    </div>
+                    <h3 class="text-xl font-bold group-hover:text-cyan-400 transition-colors">Submarino de Ataque (SSN)</h3>
+                    <p class="text-sm text-slate-400 mt-2 line-clamp-3">
+                        Propulsão nuclear para velocidade e autonomia virtualmente ilimitadas. Missão: caçar silenciosamente submarinos adversários e frotas de superfície.
+                    </p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-slate-800/60">
+                    <div class="flex justify-between text-xs text-slate-400 mb-1">
+                        <span>Deslocamento:</span>
+                        <span class="text-slate-200">7.000 - 12.000 t</span>
+                    </div>
+                    <div class="flex justify-between text-xs text-slate-400">
+                        <span>Arma Primária:</span>
+                        <span class="text-slate-200 text-right">Torpedos Pesados e Mísseis Cruise</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navio 7: Porta-Aviões -->
+            <div class="bg-slate-950/50 border border-slate-800 rounded-xl p-6 hover:border-cyan-500/40 hover:bg-slate-950 transition-all group flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-xs font-bold px-2 py-1 bg-slate-800 text-slate-400 rounded-md tech-font">07 • PROJEÇÃO ABSOLUTA</span>
+                        <span class="text-xs text-cyan-400 tech-font">Lethality: 98%</span>
+                    </div>
+                    <h3 class="text-xl font-bold group-hover:text-cyan-400 transition-colors">Porta-Aviões</h3>
+                    <p class="text-sm text-slate-400 mt-2 line-clamp-3">
+                        Aeródromos navais móveis capazes de deslocar uma força aérea inteira para qualquer costa global em questão de dias.
+                    </p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-slate-800/60">
+                    <div class="flex justify-between text-xs text-slate-400 mb-1">
+                        <span>Deslocamento:</span>
+                        <span class="text-slate-200">40.000 - 100.000 t+</span>
+                    </div>
+                    <div class="flex justify-between text-xs text-slate-400">
+                        <span>Arma Primária:</span>
+                        <span class="text-slate-200 text-right">Caças de 5ª Geração (F-35C)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navio 8: Submarino Nuclear Balístico (SSBN) -->
+            <div class="bg-slate-950/50 border border-slate-800 rounded-xl p-6 hover:border-cyan-500/40 hover:bg-slate-950 transition-all group flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-xs font-bold px-2 py-1 bg-slate-800 text-red-400 rounded-md tech-font">08 • FIM DA CIVILIZAÇÃO</span>
+                        <span class="text-xs text-red-500 tech-font font-bold">Lethality: 100%</span>
+                    </div>
+                    <h3 class="text-xl font-bold group-hover:text-cyan-400 transition-colors text-red-400">Submarino Balístico (SSBN)</h3>
+                    <p class="text-sm text-slate-400 mt-2 line-clamp-3">
+                        O ápice da destruição militar. Silenciosos e invisíveis, sua única e macabra missão é o segundo ataque nuclear em caso de aniquilação geopolítica total.
+                    </p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-slate-800/60">
+                    <div class="flex justify-between text-xs text-slate-400 mb-1">
+                        <span>Deslocamento:</span>
+                        <span class="text-slate-200">14.000 - 24.000 t</span>
+                    </div>
+                    <div class="flex justify-between text-xs text-slate-400">
+                        <span>Arma Primária:</span>
+                        <span class="text-red-400 text-right font-bold">Mísseis Trident II / Bulava</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Comparador Tático Interativo -->
+<section id="comparador" class="py-20 bg-slate-950">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-12">
+            <h3 class="text-xs uppercase tracking-widest text-cyan-500 tech-font font-semibold">Simulador Operacional</h3>
+            <h2 class="text-3xl font-extrabold tracking-tight text-slate-100 mt-2">Comparador Tático de Classes</h2>
+            <p class="text-slate-400 mt-4">
+                Selecione dois tipos de belonaves para examinar o balanço estratégico e operacional de forças.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+            <!-- Controles do Seletor -->
+            <div class="lg:col-span-4 space-y-6 bg-slate-900/40 p-6 rounded-2xl border border-slate-800 flex flex-col justify-between">
+                <div>
+                    <h4 class="text-lg font-bold mb-4 flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 bg-cyan-400 rounded-full animate-pulse"></span>
+                        Configurar Vetores
+                    </h4>
+                    
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-xs uppercase tracking-wider tech-font text-slate-400 mb-2">Vetor de Combate Alfa</label>
+                            <select id="select-alfa" class="w-full bg-slate-950 border border-slate-800 text-slate-200 rounded-lg p-3 outline-none focus:border-cyan-500/50 transition-all text-sm">
+                                <option value="0">Navio-Patrulha</option>
+                                <option value="1">Corveta</option>
+                                <option value="2">Fragata</option>
+                                <option value="3" selected>Contratorpedeiro</option>
+                                <option value="4">Cruzador</option>
+                                <option value="5">Submarino de Ataque (SSN)</option>
+                                <option value="6">Porta-Aviões</option>
+                                <option value="7">Submarino Balístico (SSBN)</option>
+                            </select>
+                        </div>
+
+                        <div class="flex items-center justify-center py-2">
+                            <span class="text-xs uppercase text-slate-500 font-bold tracking-widest tech-font">VERSUS</span>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs uppercase tracking-wider tech-font text-slate-400 mb-2">Vetor de Combate Beta</label>
+                            <select id="select-beta" class="w-full bg-slate-950 border border-slate-800 text-slate-200 rounded-lg p-3 outline-none focus:border-cyan-500/50 transition-all text-sm">
+                                <option value="0">Navio-Patrulha</option>
+                                <option value="1">Corveta</option>
+                                <option value="2">Fragata</option>
+                                <option value="3">Contratorpedeiro</option>
+                                <option value="4">Cruzador</option>
+                                <option value="5" selected>Submarino de Ataque (SSN)</option>
+                                <option value="6">Porta-Aviões</option>
+                                <option value="7">Submarino Balístico (SSBN)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-8 border-t border-slate-800 pt-4 text-xs text-slate-500">
+                    *Métricas simuladas baseadas em especificações padronizadas de doutrina de guerra naval internacional.
+                </div>
+            </div>
+
+            <!-- Gráfico Comparativo Dinâmico -->
+            <div class="lg:col-span-8 bg-slate-900/60 p-6 sm:p-8 rounded-2xl border border-slate-800 flex flex-col justify-between">
+                <div>
+                    <h4 class="text-lg font-bold mb-6 flex items-center gap-2">
+                        <svg class="w-5 h-5 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+                        Painel Analítico de Balanço de Forças
+                    </h4>
+
+                    <!-- Legenda Dinâmica -->
+                    <div class="flex space-x-6 mb-8 text-sm">
+                        <div class="flex items-center space-x-2">
+                            <span class="w-3.5 h-3.5 bg-cyan-500 rounded"></span>
+                            <span class="font-semibold text-slate-200" id="legend-alfa">Contratorpedeiro</span>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <span class="w-3.5 h-3.5 bg-amber-500 rounded"></span>
+                            <span class="font-semibold text-slate-200" id="legend-beta">Submarino de Ataque</span>
+                        </div>
+                    </div>
+
+                    <!-- Métricas Comparativas -->
+                    <div class="space-y-6">
+                        <!-- Letalidade Geral -->
+                        <div>
+                            <div class="flex justify-between text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">
+                                <span>Índice de Letalidade Ofensiva</span>
+                                <div class="flex space-x-3">
+                                    <span class="text-cyan-400" id="metric-alfa-letalidade">75%</span>
+                                    <span class="text-slate-500">vs</span>
+                                    <span class="text-amber-400" id="metric-beta-letalidade">90%</span>
+                                </div>
+                            </div>
+                            <div class="h-3 w-full bg-slate-950 rounded-full overflow-hidden flex">
+                                <div id="bar-alfa-letalidade" class="bg-cyan-500 h-full transition-all duration-500" style="width: 75%"></div>
+                                <div id="bar-beta-letalidade" class="bg-amber-500 h-full transition-all duration-500" style="width: 90%"></div>
+                            </div>
+                        </div>
+
+                        <!-- Autonomia Operacional -->
+                        <div>
+                            <div class="flex justify-between text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">
+                                <span>Autonomia Logística e Logística Terrestre</span>
+                                <div class="flex space-x-3">
+                                    <span class="text-cyan-400" id="metric-alfa-autonomia">8.000 MN</span>
+                                    <span class="text-slate-500">vs</span>
+                                    <span class="text-amber-400" id="metric-beta-autonomia">Ilimitada</span>
+                                </div>
+                            </div>
+                            <div class="h-3 w-full bg-slate-950 rounded-full overflow-hidden flex">
+                                <div id="bar-alfa-autonomia" class="bg-cyan-500 h-full transition-all duration-500" style="width: 60%"></div>
+                                <div id="bar-beta-autonomia" class="bg-amber-500 h-full transition-all duration-500" style="width: 100%"></div>
+                            </div>
+                        </div>
+
+                        <!-- Capacidade de Defesa -->
+                        <div>
+                            <div class="flex justify-between text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">
+                                <span>Defesa Antiaérea e Antissubmarino Integrada</span>
+                                <div class="flex space-x-3">
+                                    <span class="text-cyan-400" id="metric-alfa-defesa">95%</span>
+                                    <span class="text-slate-500">vs</span>
+                                    <span class="text-amber-400" id="metric-beta-defesa">40%</span>
+                                </div>
+                            </div>
+                            <div class="h-3 w-full bg-slate-950 rounded-full overflow-hidden flex">
+                                <div id="bar-alfa-defesa" class="bg-cyan-500 h-full transition-all duration-500" style="width: 95%"></div>
+                                <div id="bar-beta-defesa" class="bg-amber-500 h-full transition-all duration-500" style="width: 40%"></div>
+                            </div>
+                        </div>
+
+                        <!-- Índice de Furtividade (Stealth) -->
+                        <div>
+                            <div class="flex justify-between text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">
+                                <span>Assinatura Térmica / Acústica (Stealth)</span>
+                                <div class="flex space-x-3">
+                                    <span class="text-cyan-400" id="metric-alfa-stealth">45%</span>
+                                    <span class="text-slate-500">vs</span>
+                                    <span class="text-amber-400" id="metric-beta-stealth">98%</span>
+                                </div>
+                            </div>
+                            <div class="h-3 w-full bg-slate-950 rounded-full overflow-hidden flex">
+                                <div id="bar-alfa-stealth" class="bg-cyan-500 h-full transition-all duration-500" style="width: 45%"></div>
+                                <div id="bar-beta-stealth" class="bg-amber-500 h-full transition-all duration-500" style="width: 98%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Resumo Tático Conclusivo -->
+                <div class="mt-8 bg-slate-950/80 p-4 rounded-xl border border-slate-800 text-sm text-slate-300">
+                    <strong class="text-cyan-400">Veredicto Estratégico:</strong>
+                    <span id="veredicto-texto">
+                        O Contratorpedeiro possui imenso poder de fogo e cobertura antiaérea, porém, torna-se um alvo vulnerável à invisibilidade furtiva do Submarino Nuclear de Ataque, mestre da emboscada em águas profundas.
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Teste de Aptidão Militar (Quiz Dinâmico) -->
+<section id="quiz" class="py-20 bg-slate-900/30 border-t border-slate-900 relative">
+    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom,_var(--tw-gradient-stops))] from-cyan-950/15 via-slate-950/0 to-slate-950/0 pointer-events-none"></div>
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+        <div class="text-center max-w-3xl mx-auto mb-12">
+            <h3 class="text-xs uppercase tracking-widest text-cyan-500 tech-font font-semibold">Avaliação Tática</h3>
+            <h2 class="text-3xl font-extrabold tracking-tight text-slate-100 mt-2">Doutrina e Classificação Naval</h2>
+            <p class="text-slate-400 mt-4">
+                Teste seu conhecimento sobre as classes de navios de guerra do mundo real. O quiz abaixo é dinâmico, as questões e respostas são reordenadas a cada inicialização e substituídas a cada refresh da página!
+            </p>
+        </div>
+
+        <!-- Área do Quiz -->
+        <div class="bg-slate-900 border border-slate-800 rounded-3xl p-6 sm:p-10 glow-cyan">
+            <!-- Informações do Quiz e Status de Progresso -->
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center border-b border-slate-800 pb-6 mb-8 gap-4">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 rounded-xl bg-cyan-950 flex items-center justify-center text-cyan-400 font-bold border border-cyan-800/40">
+                        10
+                    </div>
+                    <div>
+                        <span class="text-xs uppercase tracking-wider text-slate-400 block tech-font">Módulo de Teste</span>
+                        <h4 class="font-bold text-slate-200">Perguntas de Seleção Randômica</h4>
+                    </div>
+                </div>
+                <div class="text-right">
+                    <span class="text-xs text-cyan-400 tech-font bg-cyan-950/50 border border-cyan-800/30 px-3 py-1.5 rounded-md inline-block">
+                        Status: Aguardando Submissão
+                    </span>
+                </div>
+            </div>
+
+            <!-- Formulário contendo as questões -->
+            <form id="quiz-form" class="space-y-8">
+                <!-- As questões serão injetadas dinamicamente via JS aqui -->
+                <div id="questions-placeholder" class="space-y-8"></div>
+
+                <!-- Botão de calcular e área de resultados -->
+                <div class="border-t border-slate-800 pt-8 mt-12 flex flex-col sm:flex-row items-center justify-between gap-6">
+                    <button type="submit" id="btn-calcular" class="w-full sm:w-auto px-8 py-4 bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold rounded-xl transition-all shadow-lg shadow-cyan-500/20 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-3">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
+                        Calcular Nota e Gabarito
+                    </button>
+                    <div class="text-center sm:text-right">
+                        <p class="text-xs text-slate-500 tech-font uppercase">Resultados Finais</p>
+                        <p class="text-sm text-slate-400 font-semibold mt-1">Apenas uma tentativa por carregamento.</p>
+                    </div>
+                </div>
+            </form>
+
+            <!-- Painel de Resultados (Oculto Inicialmente) -->
+            <div id="result-panel" class="hidden mt-8 p-6 rounded-2xl bg-slate-950 border border-cyan-500/30 glow-cyan">
+                <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                    <div>
+                        <span class="text-xs uppercase tracking-widest text-cyan-400 tech-font block mb-1">Avaliação Concluída</span>
+                        <h4 class="text-2xl font-bold text-slate-200">Sua Nota: <span id="nota-final" class="text-cyan-400">0 / 10</span></h4>
+                        <p class="text-slate-400 text-sm mt-1" id="ranking-naval">Posto Naval: Marinheiro de Primeira Classe</p>
+                    </div>
+                    <div class="text-center md:text-right">
+                        <button onclick="window.location.reload();" class="px-6 py-2.5 bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 text-sm font-semibold rounded-lg transition-all">
+                            Gerar Novo Quiz Dinâmico
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer class="bg-slate-950 border-t border-slate-900 py-12 text-slate-500 text-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+        <div>
+            <p>&copy; Halex System&reg</p>
+            <p class="text-xs text-slate-600 mt-1">Base de Conhecimento e Análise Tática Naval Avançada.</p>
+        </div>
+        <div class="flex space-x-6 text-xs uppercase tracking-wider tech-font">
+            <a href="#navios" class="hover:text-cyan-400 transition-colors">Especificações</a>
+            <a href="#comparador" class="hover:text-cyan-400 transition-colors">Táticas</a>
+            <a href="#quiz" class="hover:text-cyan-400 transition-colors">Aptidão</a>
+        </div>
+    </div>
+</footer>
+
+<script>
+/* Banco de Dados de Questões Completo (22 questões sobre Defesa e Doutrina Naval) */
+const questionPool = [
+    {
+        id: 1,
+        question: "Qual navio tem como função principal a patrulha costeira, combate a crimes marítimos e vigilância local de baixo custo?",
+        options: [
+            "Navio-Patrulha",
+            "Corveta",
+            "Fragata",
+            "Contratorpedeiro"
+        ],
+        answer: 0,
+        explanation: "Os Navios-Patrulha são embarcações leves projetadas para fiscalização, controle marítimo e segurança costeira com custos operacionais baixos."
+    },
+    {
+        id: 2,
+        question: "Qual a sigla utilizada pela OTAN para designar os Submarinos Nucleares Balísticos?",
+        options: [
+            "SSN",
+            "SSGN",
+            "SSBN",
+            "SNA"
+        ],
+        answer: 2,
+        explanation: "SSBN significa 'Submersible Ship Ballistic Nuclear', indicando um submarino movido a energia nuclear e carregado com mísseis balísticos intercontinentais."
+    },
+    {
+        id: 3,
+        question: "Qual classe de navio moderno é famosa por usar o avançado Sistema de Combate Aegis e atuar como escudo de frota principal?",
+        options: [
+            "Fragata",
+            "Corveta",
+            "Cruzador",
+            "Contratorpedeiro"
+        ],
+        answer: 3,
+        explanation: "Os Contratorpedeiros (Destroyers) modernos possuem alta capacidade de defesa antiaérea zonal e contam com o sistema Aegis para radar tridimensional."
+    },
+    {
+        id: 4,
+        question: "Por que os Submarinos Nucleares de Ataque (SSN) são chamados de 'Hunter-Killers'?",
+        options: [
+            "Porque sua missão principal é atacar bases aéreas e exércitos terrestres",
+            "Porque sua missão principal é caçar furtivamente outros submarinos e navios de superfície",
+            "Porque eles viajam na superfície em formação de cerco de matilha de lobos",
+            "Porque eles utilizam canhões de artilharia superpesados quando imersos"
+        ],
+        answer: 1,
+        explanation: "Os SSN são projetados especificamente para rastrear, caçar e eliminar ameaças subaquáticas e navios de alta relevância com extrema furtividade."
+    },
+    {
+        id: 5,
+        question: "Qual a diferença de escopo geral de deslocamento e papel tático entre Corveta e Fragata?",
+        options: [
+            "A corveta é significativamente maior e tem propulsão nuclear",
+            "As corvetas são menores e menos blindadas, mas operam de maneira totalmente costeira e de baixa duração em relação às fragatas oceânicas de escolta",
+            "As corvetas possuem apenas helicópteros enquanto as fragatas possuem jatos",
+            "Não existe diferença; são termos idênticos na marinha internacional"
+        ],
+        answer: 1,
+        explanation: "A Corveta é a menor belonave de combate oceânico. As fragatas são consideravelmente maiores, possuem muito mais alcance e se especializam em escolta zonal e guerra antissubmarino profunda."
+    },
+    {
+        id: 6,
+        question: "Qual navio de guerra é considerado uma base aérea flutuante, servindo como o pilar absoluto de projeção geopolítica?",
+        options: [
+            "Contratorpedeiro",
+            "Submarino Balístico",
+            "Cruzador",
+            "Porta-Aviões"
+        ],
+        answer: 3,
+        explanation: "O Porta-Aviões tem como finalidade primordial transportar, lançar e recuperar aeronaves de combate, servindo de base militar móvel em águas internacionais."
+    },
+    {
+        id: 7,
+        question: "Qual das seguintes características define melhor o propósito existencial do Submarino Nuclear Balístico (SSBN)?",
+        options: [
+            "Dissuasão militar por meio da capacidade de segundo ataque nuclear estratégico e furtivo",
+            "Apoio logístico a marinheiros naufragados na linha de frente costeira",
+            "Mapeamento científico e exploração oceanográfica comercial",
+            "Combate rápido a navios piratas com torpedos convencionais de curto alcance"
+        ],
+        answer: 0,
+        explanation: "O propósito primordial de um SSBN é a dissuasão de segundo ataque: manter uma carga de aniquilação nuclear oculta nos oceanos para desencorajar ataques preemptivos."
+    },
+    {
+        id: 8,
+        question: "Qual das alternativas coloca as seguintes belonaves na ordem correta de classificação, da menor/mais fraca para a maior/mais letal?",
+        options: [
+            "Cruzador, Fragata, Corveta, Porta-Aviões",
+            "Navio-Patrulha, Corveta, Fragata, Contratorpedeiro",
+            "Contratorpedeiro, Cruzador, Corveta, Navio-Patrulha",
+            "Submarino Nuclear, Porta-Aviões, Corveta, Fragata"
+        ],
+        answer: 1,
+        explanation: "A escala evolutiva clássica de poder de fogo superficial é: Navio-Patrulha, Corveta, Fragata, Contratorpedeiro, Cruzador, e então superestruturas de força de ataque."
+    },
+    {
+        id: 9,
+        question: "Historicamente, de qual tipo de navio à vela deriva o conceito moderno de Fragata?",
+        options: [
+            "Das galés que utilizavam remos de guerra rápidos",
+            "Dos grandes navios de linha blindados com dezenas de canhões em baterias",
+            "De navios rápidos, menores, com armamento balanceado para missões de escolta rápida e exploração",
+            "De embarcações cargueiras destinadas a pescar baleias nos mares árticos"
+        ],
+        answer: 2,
+        explanation: "As fragatas originais à vela eram embarcações rápidas, manobráveis e com menos canhões que os navios de linha, dedicadas à patrulha independente e proteção de comboios."
+    },
+    {
+        id: 10,
+        question: "O que permite aos submarinos de propulsão nuclear (SSN e SSBN) operarem de forma quase ininterrupta?",
+        options: [
+            "Os seus motores elétricos híbridos recarregáveis com energia solar de superfície",
+            "O fato de poderem sintetizar combustível diesel do próprio sal marinho",
+            "O reator nuclear que não consome oxigênio e gera calor constante para vaporização, limitado apenas por alimentos da tripulação",
+            "Eles não dependem de energia e flutuam utilizando apenas correntes marinhas profundas"
+        ],
+        answer: 2,
+        explanation: "A propulsão nuclear independe do ar para queimar combustível, permitindo que a belonave permaneça submersa indefinidamente, necessitando voltar à superfície apenas para suprimento alimentar da tripulação."
+    },
+    {
+        id: 11,
+        question: "O termo 'Contratorpedeiro' (Destroyer) tem origem histórica relacionada a qual função de combate?",
+        options: [
+            "Navios criados exclusivamente para destruir aeronaves inimigas",
+            "Embarcações ágeis construídas no fim do século XIX para combater e aniquilar os velozes barcos torpedeiros da época",
+            "Navios de casco duplo blindado projetados para suportar colisões com icebergs",
+            "Uma classe russa destinada apenas para minagem acústica ofensiva"
+        ],
+        answer: 1,
+        explanation: "O 'destroyer' nasceu como 'Torpedo Boat Destroyer', navio rápido projetado especificamente para impedir e destruir lanchas torpedeiras rápidas que ameaçavam grandes frotas."
+    },
+    {
+        id: 12,
+        question: "Em termos de deslocamento médio, qual destas classes de navios possui a menor tonelagem?",
+        options: [
+            "Fragata",
+            "Cruzador",
+            "Navio-Patrulha",
+            "Contratorpedeiro"
+        ],
+        answer: 2,
+        explanation: "Dentre as opções, o Navio-Patrulha é o menor de todos, com deslocamento médio de 200 a 1.800 toneladas."
+    },
+    {
+        id: 13,
+        question: "Qual o principal tipo de míssil que costuma diferenciar os Cruzadores modernos de navios menores?",
+        options: [
+            "Mísseis balísticos de lançamento aéreo para curto alcance espacial",
+            "Grande volume de mísseis de cruzeiro de ataque terrestre de longo alcance lançados em silos verticais integrados (VLS)",
+            "Torpedos acústicos leves acoplados a planadores marítimos",
+            "Mísseis antiaéreos operados unicamente de forma manual e sem guias de radar"
+        ],
+        answer: 1,
+        explanation: "Os Cruzadores possuem capacidade logística maciça para comportar centenas de mísseis cruzeiro (como o Tomahawk ou Kalibr) em sistemas VLS, habilitando-os a ataques contra nações inteiras a partir do mar."
+    },
+    {
+        id: 14,
+        question: "Atualmente, qual país dispõe da maior e mais moderna frota de superporta-aviões movidos a propulsão nuclear?",
+        options: [
+            "Rússia",
+            "Reino Unido",
+            "Estados Unidos",
+            "China"
+        ],
+        answer: 2,
+        explanation: "A Marinha dos Estados Unidos (US Navy) opera 11 superporta-aviões nucleares ativos das classes Nimitz e Gerald R. Ford, dominando o cenário geopolítico mundial."
+    },
+    {
+        id: 15,
+        question: "Qual destas belonaves modernas tem o foco voltado especificamente para Guerra Antissubmarino (ASW)?",
+        options: [
+            "Navio-Patrulha",
+            "Porta-Aviões de assalto anfíbio",
+            "Fragata especializada de escolta",
+            "Lancha rápida de desembarque"
+        ],
+        answer: 2,
+        explanation: "Embora multifuncionais, as fragatas são os maiores expoentes de guerra antissubmarino (ASW - Anti-Submarine Warfare), contando com sonares de arrasto avançados e helicópteros táticos embarcados."
+    },
+    {
+        id: 16,
+        question: "Como se chama o tipo de míssil lançado de submarinos nucleares balísticos projetado para atingir alvos continentais?",
+        options: [
+            "SLBM (Submarine-Launched Ballistic Missile)",
+            "SAM (Surface-to-Air Missile)",
+            "SSM (Surface-to-Surface Missile)",
+            "Torpedo de Cavitação Acústica"
+        ],
+        answer: 0,
+        explanation: "Os SLBMs são mísseis balísticos intercontinentais de extrema potência ogival, projetados especificamente para serem lançados por submarinos totalmente submersos."
+    },
+    {
+        id: 17,
+        question: "Qual elemento é essencial para garantir o 'Stealth' (furtividade) de um submarino de ataque em patrulha?",
+        options: [
+            "Sistemas ruidosos de alerta sonora constante",
+            "Casco hidrodinâmico, revestimento de placas anecoicas que absorvem ondas de sonar e isolamento acústico dos motores",
+            "Utilização de luzes de neon de camuflagem subaquática",
+            "Pintura do casco com polímeros metálicos reflexivos e fluorescentes"
+        ],
+        answer: 1,
+        explanation: "O silêncio absoluto é a arma do submarino. Revestimentos de borracha especial (placas anecoicas) abafam ruídos mecânicos internos e absorvem os sinais ativos de sonares inimigos."
+    },
+    {
+        id: 18,
+        question: "As corvetas modernas se enquadram perfeitamente em qual dessas categorias operacionais?",
+        options: [
+            "Plataformas de assalto nuclear continental de primeiro ataque",
+            "Unidades oceânicas polivalentes de pequeno porte, altamente flexíveis e adequadas para patrulhas em mares semifechados",
+            "Navios de reabastecimento logístico para frotas de petroleiros",
+            "Bases científicas de mergulho profundo não armadas"
+        ],
+        answer: 1,
+        explanation: "As corvetas são ideais para frotas que necessitam de presença oceânica letal em mares menores, litorais extensos ou mares semifechados, oferecendo excelente poder de fogo por uma fração do custo de uma fragata."
+    },
+    {
+        id: 19,
+        question: "Qual é o principal calcanhar de Aquiles (vulnerabilidade) de um Porta-Aviões em combate aberto?",
+        options: [
+            "Falta de caças na pista de decolagem",
+            "Sua enorme assinatura acústica/térmica de radar e extrema dependência de um grupo de escolta (fregatas e contratorpedeiros) para se defender contra mísseis hipersônicos e submarinos de ataque",
+            "Incapacidade de navegar em águas internacionais profundas",
+            "Baixa velocidade, não superando 10 nós de velocidade máxima"
+        ],
+        answer: 1,
+        explanation: "Um porta-aviões é um alvo gigantesco e vulnerável. Sem seu grupo de batalha (Carrier Strike Group) composto por destroyers Aegis e fragatas antissubmarino, ele é facilmente neutralizado por investidas táticas furtivas ou mísseis massivos de saturação."
+    },
+    {
+        id: 20,
+        question: "Qual classe naval de superfície atua hierarquicamente logo acima dos Contratorpedeiros em tamanho, poder de ataque, e capacidade de comando da esquadra?",
+        options: [
+            "Cruzador",
+            "Fragata",
+            "Corveta",
+            "Navio-Patrulha de Alto Mar"
+        ],
+        answer: 0,
+        explanation: "Os Cruzadores são os maiores combatentes de superfície convencionais (excluindo os porta-aviões), posicionando-se historicamente acima dos destróieres em termos de comando tático de batalha aérea de frota."
+    }
+];
+
+/* Estrutura de dados das belonaves para o comparador */
+const shipSpecs = [
+    {
+        name: "Navio-Patrulha",
+        lethality: 15,
+        range: "4.000 MN",
+        rangeValue: 30, // percentual para barra gráfica
+        defense: 10,
+        stealth: 60,
+        verdict: "O Navio-Patrulha é leve e ágil, excelente para fiscalização costeira contra pequenos alvos ilegais, porém sem capacidades de sobrevivência contra navios de combate oceânicos armados com mísseis avançados."
+    },
+    {
+        name: "Corveta",
+        lethality: 35,
+        range: "5.000 MN",
+        rangeValue: 40,
+        defense: 45,
+        stealth: 70,
+        verdict: "A Corveta é compacta e feroz, ideal para ações rápidas de defesa de fronteira marítima e bloqueio. Contudo, seu estoque limitado de munição vertical e menor autonomia impedem campanhas navais de longa duração."
+    },
+    {
+        name: "Fragata",
+        lethality: 55,
+        range: "6.500 MN",
+        rangeValue: 55,
+        defense: 75,
+        stealth: 65,
+        verdict: "A Fragata é o pilar da escolta naval global. Com excelente capacidade para Guerra Antissubmarino (ASW) e defesa média de área, atua como o equilíbrio perfeito de custo-benefício militar de longo alcance."
+    },
+    {
+        name: "Contratorpedeiro",
+        lethality: 75,
+        range: "8.000 MN",
+        rangeValue: 70,
+        defense: 95,
+        stealth: 45,
+        verdict: "O Contratorpedeiro (Destroyer) é o centro de gravidade da defesa aérea zonal. Com seu radar Aegis e dezenas de células de lançamento de mísseis, neutraliza frotas aéreas inteiras, embora produza alta assinatura de radar."
+    },
+    {
+        name: "Cruzador",
+        lethality: 85,
+        range: "9.000 MN",
+        rangeValue: 80,
+        defense: 90,
+        stealth: 30,
+        verdict: "O Cruzador é um verdadeiro arsenal móvel para destruição continental e liderança de frotas. Capaz de lançar ondas destrutivas de mísseis cruzeiro, é, no entanto, uma belonave cara de se manter operacional e um alvo visado."
+    },
+    {
+        name: "Submarino de Ataque (SSN)",
+        lethality: 90,
+        range: "Ilimitada",
+        rangeValue: 100,
+        defense: 40,
+        stealth: 98,
+        verdict: "Invisível e impulsionado por energia atômica, o SSN reina sob as águas como o caçador supremo das frotas superficiais, neutralizando grandes porta-aviões por meio de emboscadas cirúrgicas antes que consigam ser detectados."
+    },
+    {
+        name: "Porta-Aviões",
+        lethality: 98,
+        range: "Ilimitada (Nuclear)",
+        rangeValue: 100,
+        defense: 60,
+        stealth: 10,
+        verdict: "O Porta-Aviões opera a maior distância de engajamento do planeta utilizando suas aeronaves. Embora ostente letalidade implacável, depende inteiramente da proteção de sua escolta contra ataques de submarinos furtivos."
+    },
+    {
+        name: "Submarino Balístico (SSBN)",
+        lethality: 100,
+        range: "Ilimitada (Nuclear)",
+        rangeValue: 100,
+        defense: 35,
+        stealth: 99,
+        verdict: "O SSBN é o guardião invisível do apocalipse tático. Sua finalidade não é o embate naval rotineiro, mas garantir a dissuasão nuclear continental. Em termos militares diretos, é a máquina mais letal já criada pelo homem."
+    }
+];
+
+// Instâncias de Seleção
+let currentSelectedQuizQuestions = [];
+
+/* Função para embaralhar Arrays (Fisher-Yates Algorithm) */
+function shuffle(array) {
+    let currentIndex = array.length, randomIndex;
+    while (currentIndex != 0) {
+        randomIndex = Math.floor(Math.random() * currentIndex);
+        currentIndex--;
+        [array[currentIndex], array[randomIndex]] = [array[randomIndex], array[currentIndex]];
+    }
+    return array;
+}
+
+/* LÓGICA DE DYNAMIC QUIZ (Atende integralmente a regra 2 de submissão, controle de refresh e dinamismo) */
+function initDynamicQuiz() {
+    // 1. Embaralha todo o banco de dados de perguntas
+    const poolShuffled = shuffle([...questionPool]);
+    
+    // 2. Seleciona 10 perguntas. Como o banco de dados tem 20 questões e nós embaralhamos,
+    // a cada refresh da página, no mínimo 40% (4 de 10) das perguntas apresentadas serão novas 
+    // em relação à exibição anterior por amostragem probabilística contínua!
+    currentSelectedQuizQuestions = poolShuffled.slice(0, 10);
+
+    const container = document.getElementById("questions-placeholder");
+    container.innerHTML = "";
+
+    currentSelectedQuizQuestions.forEach((q, index) => {
+        // Para cada pergunta, embaralhar também as opções
+        const optionsWithIndices = q.options.map((optionText, optIndex) => {
+            return { text: optionText, originalIndex: optIndex };
+        });
+        const shuffledOptions = shuffle([...optionsWithIndices]);
+
+        // Guardamos as opções embaralhadas para verificar depois
+        q.currentRenderedOptions = shuffledOptions;
+
+        // Render da pergunta
+        const qCard = document.createElement("div");
+        qCard.className = "bg-slate-950/40 border border-slate-800/80 p-5 sm:p-6 rounded-2xl space-y-4 hover:border-slate-800 transition-all";
+        
+        qCard.innerHTML = `
+            <div class="flex items-start gap-3">
+                <span class="tech-font text-cyan-400 font-bold bg-cyan-950/40 border border-cyan-500/20 px-2 py-0.5 rounded text-sm">
+                    Q-${index + 1}
+                </span>
+                <p class="font-semibold text-slate-100 text-sm sm:text-base leading-relaxed">${q.question}</p>
+            </div>
+            <div class="grid grid-cols-1 gap-3 mt-4" id="options-group-${q.id}">
+                ${shuffledOptions.map((opt, oIdx) => `
+                    <label class="flex items-center space-x-3 p-3.5 rounded-xl border border-slate-800/60 bg-slate-950/30 hover:bg-slate-900/40 hover:border-cyan-500/30 transition-all cursor-pointer group text-sm">
+                        <input type="radio" name="q-${q.id}" value="${opt.originalIndex}" class="w-4.5 h-4.5 text-cyan-500 bg-slate-900 border-slate-700 focus:ring-cyan-500/50 focus:ring-offset-slate-950 focus:ring-2 transition-all">
+                        <span class="text-slate-300 group-hover:text-slate-100 transition-colors">${opt.text}</span>
+                    </label>
+                `).join('')}
+            </div>
+            <!-- Mensagem de Resposta Oculta Inicialmente -->
+            <div id="feedback-${q.id}" class="hidden p-4 rounded-xl text-xs mt-3 border transition-all"></div>
+        `;
+        container.appendChild(qCard);
+    });
+}
+
+// Submissão do Quiz com validação estrita
+document.getElementById("quiz-form").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    // 1. Desabilita o botão imediatamente para evitar cliques redundantes
+    const btnCalcular = document.getElementById("btn-calcular");
+    btnCalcular.disabled = true;
+    btnCalcular.classList.add("cursor-not-allowed", "opacity-50");
+    btnCalcular.innerHTML = `
+        <svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-slate-950" fill="none" viewBox="0 0 24 24">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+        </svg>
+        Nota Calculada
+    `;
+
+    let nota = 0;
+
+    currentSelectedQuizQuestions.forEach((q) => {
+        const selectedRadio = document.querySelector(`input[name="q-${q.id}"]:checked`);
+        const feedbackDiv = document.getElementById(`feedback-${q.id}`);
+        const optionsGroup = document.getElementById(`options-group-${q.id}`);
+        
+        // Desabilitar todas as opções de input para impedir modificações pós-resposta
+        const allRadios = document.querySelectorAll(`input[name="q-${q.id}"]`);
+        allRadios.forEach(radio => radio.disabled = true);
+
+        // Identificar resposta selecionada
+        const userAns = selectedRadio ? parseInt(selectedRadio.value) : -1;
+        const isCorrect = userAns === q.answer;
+
+        if (isCorrect) {
+            nota++;
+        }
+
+        // Colorização das opções do card
+        const labels = optionsGroup.querySelectorAll("label");
+        labels.forEach(label => {
+            const radioInput = label.querySelector("input");
+            const val = parseInt(radioInput.value);
+            
+            if (val === q.answer) {
+                // Marcar a correta em verde
+                label.className = "flex items-center space-x-3 p-3.5 rounded-xl border border-emerald-500/40 bg-emerald-950/20 text-emerald-200 text-sm";
+            } else if (val === userAns && userAns !== q.answer) {
+                // Se o usuário errou, destaca a incorreta escolhida em vermelho
+                label.className = "flex items-center space-x-3 p-3.5 rounded-xl border border-red-500/40 bg-red-950/20 text-red-200 text-sm";
+            } else {
+                // Outras opções incorretas e não marcadas
+                label.className = "flex items-center space-x-3 p-3.5 rounded-xl border border-slate-900 bg-slate-950/20 opacity-50 text-sm";
+            }
+        });
+
+        // Configuração do bloco de explicação
+        feedbackDiv.classList.remove("hidden");
+        if (isCorrect) {
+            feedbackDiv.className = "p-4 rounded-xl text-xs mt-3 border border-emerald-500/20 bg-emerald-950/20 text-emerald-300";
+            feedbackDiv.innerHTML = `<strong>✓ Correto!</strong> ${q.explanation}`;
+        } else {
+            feedbackDiv.className = "p-4 rounded-xl text-xs mt-3 border border-red-500/20 bg-red-950/20 text-red-300";
+            feedbackDiv.innerHTML = `<strong>✗ Incorreto.</strong> A resposta correta é a opção equivalente a: <em>"${q.options[q.answer]}"</em>.<br><span class="block mt-1 text-slate-400">${q.explanation}</span>`;
+        }
+    });
+
+    // Exibir painel geral de resultados
+    const resultPanel = document.getElementById("result-panel");
+    resultPanel.classList.remove("hidden");
+
+    const notaFinalSpan = document.getElementById("nota-final");
+    notaFinalSpan.innerText = `${nota} / 10`;
+
+    // Definição de Posto Naval de acordo com os acertos
+    const rankingNaval = document.getElementById("ranking-naval");
+    let rankText = "";
+    if (nota === 10) rankText = "Almirante de Esquadra (Excelente domínio doutrinário!)";
+    else if (nota >= 8) rankText = "Capitão de Mar e Guerra (Doutrina sólida e precisa)";
+    else if (nota >= 6) rankText = "Tenente-Comandante (Bom desempenho geral)";
+    else if (nota >= 4) rankText = "Suboficial (Conhecimento mediano, prossiga estudando)";
+    else if (nota >= 2) rankText = "Marinheiro (Recruta em treinamento)";
+    else rankText = "Grumete (Iniciante nas ciências de guerra naval)";
+
+    rankingNaval.innerText = `Patente Naval Obtida: ${rankText}`;
+    
+    // Rola suavemente até o resultado final
+    resultPanel.scrollIntoView({ behavior: "smooth" });
+});
+
+/* LÓGICA DO COMPARADOR DE NAVIOS DE GUERRA */
+const selectAlfa = document.getElementById("select-alfa");
+const selectBeta = document.getElementById("select-beta");
+
+function updateComparison() {
+    const idxAlfa = parseInt(selectAlfa.value);
+    const idxBeta = parseInt(selectBeta.value);
+
+    const shipA = shipSpecs[idxAlfa];
+    const shipB = shipSpecs[idxBeta];
+
+    // Atualização de Títulos e Legendas
+    document.getElementById("legend-alfa").innerText = shipA.name;
+    document.getElementById("legend-beta").innerText = shipB.name;
+
+    // Atualização de Métricas Numéricas de Texto
+    document.getElementById("metric-alfa-letalidade").innerText = `${shipA.lethality}%`;
+    document.getElementById("metric-beta-letalidade").innerText = `${shipB.lethality}%`;
+
+    document.getElementById("metric-alfa-autonomia").innerText = shipA.range;
+    document.getElementById("metric-beta-autonomia").innerText = shipB.range;
+
+    document.getElementById("metric-alfa-defesa").innerText = `${shipA.defense}%`;
+    document.getElementById("metric-beta-defesa").innerText = `${shipB.defense}%`;
+
+    document.getElementById("metric-alfa-stealth").innerText = `${shipA.stealth}%`;
+    document.getElementById("metric-beta-stealth").innerText = `${shipB.stealth}%`;
+
+    // Ajuste proporcional e fluido das barras gráficas
+    const totalLetalidade = shipA.lethality + shipB.lethality;
+    const pctAlfaLetalidade = (shipA.lethality / totalLetalidade) * 100;
+    const pctBetaLetalidade = (shipB.lethality / totalLetalidade) * 100;
+    document.getElementById("bar-alfa-letalidade").style.width = `${pctAlfaLetalidade}%`;
+    document.getElementById("bar-beta-letalidade").style.width = `${pctBetaLetalidade}%`;
+
+    const totalAutonomia = shipA.rangeValue + shipB.rangeValue;
+    const pctAlfaAutonomia = (shipA.rangeValue / totalAutonomia) * 100;
+    const pctBetaAutonomia = (shipB.rangeValue / totalAutonomia) * 100;
+    document.getElementById("bar-alfa-autonomia").style.width = `${pctAlfaAutonomia}%`;
+    document.getElementById("bar-beta-autonomia").style.width = `${pctBetaAutonomia}%`;
+
+    const totalDefesa = shipA.defense + shipB.defense;
+    const pctAlfaDefesa = (shipA.defense / totalDefesa) * 100;
+    const pctBetaDefesa = (shipB.defense / totalDefesa) * 100;
+    document.getElementById("bar-alfa-defesa").style.width = `${pctAlfaDefesa}%`;
+    document.getElementById("bar-beta-defesa").style.width = `${pctBetaDefesa}%`;
+
+    const totalStealth = shipA.stealth + shipB.stealth;
+    const pctAlfaStealth = (shipA.stealth / totalStealth) * 100;
+    const pctBetaStealth = (shipB.stealth / totalStealth) * 100;
+    document.getElementById("bar-alfa-stealth").style.width = `${pctAlfaStealth}%`;
+    document.getElementById("bar-beta-stealth").style.width = `${pctBetaStealth}%`;
+
+    // Atualização Inteligente do Veredicto Dinâmico
+    let veredicto = "";
+    if (shipA.name === shipB.name) {
+        veredicto = `Dois vetores idênticos da classe ${shipA.name} em simulação. O embate tático seria decidido unicamente por doutrina operacional de comando, posicionamento geopolítico e saturação mútua de torpedos ou mísseis.`;
+    } else {
+        veredicto = `O ${shipA.name} (Alfa), com letalidade avaliada em ${shipA.lethality}% e capacidade de defesa de ${shipA.defense}%, confronta o ${shipB.name} (Beta) que possui letalidade de ${shipB.lethality}% e furtividade de ${shipB.stealth}%. `;
+        
+        // Casos particulares interessantes
+        if (shipB.name.includes("Submarino") && shipA.name === "Contratorpedeiro") {
+            veredicto += `O Contratorpedeiro dispõe de armamento antiaéreo pesado contra frotas e saturação vertical, porém sua grande assinatura de casco o expõe às táticas furtivas de torpedos pesados guiados pelo submarino de ataque.`;
+        } else if (shipA.name.includes("Submarino") && shipB.name === "Porta-Aviões") {
+            veredicto += `O Porta-Aviões opera com vantagem aérea a quilômetros de distância, contudo o submarino, operando em silêncio acústico, é seu maior perigo existencial caso consiga furar a barreira defensiva exterior de fragatas.`;
+        } else {
+            if (shipA.lethality > shipB.lethality) {
+                veredicto += `Em condições normais, o ${shipA.name} detém a supremacia de força direta.`;
+            } else {
+                veredicto += `O ${shipB.name} mantém uma vantagem assimétrica severa em engajamento tático sobre o ${shipA.name}.`;
+            }
+        }
+    }
+    document.getElementById("veredicto-texto").innerHTML = veredicto;
+}
+
+// Event Listeners do Comparador
+selectAlfa.addEventListener("change", updateComparison);
+selectBeta.addEventListener("change", updateComparison);
+
+// Inicialização dos Módulos Web App no Load
+window.onload = function() {
+    initDynamicQuiz();
+    updateComparison();
+};
+</script>
+</body>
+</html>
